@@ -978,6 +978,16 @@ character_event = { #Set Avatar event target
 			limit = { trait = avatar } #Don't give away unrevealed avatars
 			set_special_character_title = AVATAR_TITLE
 		}
+		else_if = { #Child avatars from history need this trait to become the Avatar when they come of age
+			limit = { NOT = { trait = unrevealedavatar } }
+			add_trait = unrevealedavatar
+			if = { #Grew up without it in an older save, so has missed the coming of age event
+				limit = { age = 16 }
+				character_event = { id = NAE.003 }
+				narrative_event = { id = NAE.011 }
+				narrative_event = { id = NAE.013 }
+			}
+		}
 	}
 }
 
