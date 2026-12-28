@@ -13,7 +13,13 @@ character_event = {
 	trigger = { NOT = { has_global_flag = avatar_cycle_broken } } #Set if someone actually kills the Avatar in the Avatar State ##TODO: Adjust when duelling updated, and write accompanying unique event
 	
 	immediate = {
-		set_global_flag = avatar_interregnum
+		clr_global_flag = avatar_interregnum #Cleared first so that the date is always this death's
+		set_global_flag = avatar_interregnum #NAE.019 watches this flag and brings in the next Avatar
+		clr_global_flag = avatar_next_roku
+		clr_global_flag = avatar_next_aang
+		clr_global_flag = avatar_next_korra
+		save_global_event_target_as = previous_avatar #For NAE.601
+		set_global_flag = previous_avatar_known
 		export_to_variable = {
 			which = global_avatar_death_year
 			value = year
@@ -45,19 +51,76 @@ character_event = {
 					value = canon_avatars
 				}
 			}
-			trigger_switch = { #Spawn correct canon avatar depending on who died in the right place
+			trigger_switch = { #Remember which canon avatar comes next. If none of these are set, the Avatar is born to peasantry
 				on_trigger = has_character_flag
-				is_kyoshi = { c_fire_palace = { owner = { character_event = { id = NAE.010 years = 3 } } } }
-				is_roku = { c_southern_air_temple = { owner = { character_event = { id = NAE.012 years = 3 } } } }
-				is_aang = { c_southern_water_tribe = { owner = { character_event = { id = NAE.014 days = 14 } } } }
-				fallback = { random_player = { character_event = { id = NAE.004 years = 16 } } } #Avatar is born to peasantry
+				is_kyoshi = { set_global_flag = avatar_next_roku }
+				is_roku = { set_global_flag = avatar_next_aang }
+				is_aang = { set_global_flag = avatar_next_korra }
+				fallback = { }
 			}
 		}
-		else = {
-			random_player = { character_event = { id = NAE.004 years = 16 } } #Avatar is born to peasantry
+	}
+}
+
+character_event = { #Brings in the next Avatar once enough time has passed. Not a delayed event, since those are lost if the character holding them dies
+	id = NAE.019
+	hide_window = yes
+	
+	only_playable = yes
+	has_global_flag = avatar_interregnum
+	
+	is_triggered_only = yes #Fired on yearly pulse, for every playable ruler. Whoever comes first after the wait is up does the job
+	
+	trigger = {
+		OR = {
+			AND = {
+				has_global_flag = avatar_next_korra
+				had_global_flag = { flag = avatar_interregnum days = 14 }
+			}
+			AND = {
+				OR = {
+					has_global_flag = avatar_next_roku
+					has_global_flag = avatar_next_aang
+				}
+				had_global_flag = { flag = avatar_interregnum days = 1095 }
+			}
+			AND = {
+				NOR = {
+					has_global_flag = avatar_next_roku
+					has_global_flag = avatar_next_aang
+					has_global_flag = avatar_next_korra
+				}
+				had_global_flag = { flag = avatar_interregnum days = 5840 }
+			}
 		}
-		
-		random_player = { character_event = { id = NAE.600 years = 18 } } #Ping event to set up reincarnation events
+	}
+	
+	immediate = {
+		if = { #Canon avatars appear at the right court, or at ROOT's if nobody holds it
+			limit = { has_global_flag = avatar_next_roku }
+			if = {
+				limit = { c_fire_palace = { has_holder = yes } }
+				c_fire_palace = { holder_scope = { character_event = { id = NAE.010 } } }
+			}
+			else = { character_event = { id = NAE.010 } }
+		}
+		else_if = {
+			limit = { has_global_flag = avatar_next_aang }
+			if = {
+				limit = { c_southern_air_temple = { has_holder = yes } }
+				c_southern_air_temple = { holder_scope = { character_event = { id = NAE.012 } } }
+			}
+			else = { character_event = { id = NAE.012 } }
+		}
+		else_if = {
+			limit = { has_global_flag = avatar_next_korra }
+			if = {
+				limit = { c_southern_water_tribe = { has_holder = yes } }
+				c_southern_water_tribe = { holder_scope = { character_event = { id = NAE.014 } } }
+			}
+			else = { character_event = { id = NAE.014 } }
+		}
+		else = { character_event = { id = NAE.004 } } #Avatar was born to peasantry
 	}
 }
 
@@ -208,9 +271,7 @@ character_event = { #Spawn peasant avatar - always prefer their own religion/cul
 	
 	is_triggered_only = yes
 	
-	immediate = {
-		clr_global_flag = avatar_interregnum
-		
+	immediate = { #NAE.0041 ends the interregnum, so if no province is found this is tried again
 		trigger_switch = {
 			on_trigger = has_global_flag
 			avatar_water = {
@@ -272,86 +333,6 @@ character_event = { #Spawn peasant avatar - always prefer their own religion/cul
 				}
 			}
 		}
-		new_character = {
-			set_character_flag = is_avatar
-			set_character_flag = no_court_invites
-			remove_all_negative_congenital_traits_effect = yes
-			remove_lifestyle_trait_effect = yes
-			save_global_event_target_as = the_avatar
-			narrative_event = { id = NAE.006 days = 3 }
-
-			trigger_switch = {
-				on_trigger = culture
-				eastern_air_nomad = { set_gender = female }
-				western_air_nomad = { set_gender = female }
-				southern_air_nomad = { set_gender = male }
-				northern_air_nomad = { set_gender = male }
-			}
-			
-			if = {
-				limit = {
-					OR = {
-						AND = {
-							trait = avatar_waterbender
-							culture_group = water_tribe_cultures
-							religion_group = water_religions
-						}
-						AND = {
-							trait = avatar_earthbender
-							culture_group = earth_kingdom_cultures
-							religion_group = earth_religions
-						}
-						AND = {
-							trait = avatar_firebender
-							culture_group = fire_nation_cultures
-							religion_group = fire_religions
-						}
-						AND = {
-							trait = avatar_airbender
-							culture_group = air_nomad_cultures
-							religion_group = air_religions
-						}
-					}
-				}
-				add_trait = powerful_bender
-			}
-			else_if = {
-				limit = {
-					OR = {
-						AND = {
-							trait = avatar_waterbender
-							NOR = {
-								culture_group = water_tribe_cultures
-								religion_group = water_religions
-							}
-						}
-						AND = {
-							trait = avatar_earthbender
-							NOR  = {
-								culture_group = earth_kingdom_cultures
-								religion_group = earth_religions
-							}
-						}
-						AND = {
-							trait = avatar_firebender
-							NOR = {
-								culture_group = fire_nation_cultures
-								religion_group = fire_religions
-							}
-						}
-						AND = {
-							trait = avatar_airbender
-							NOR = {
-								culture_group = air_nomad_cultures
-								religion_group = air_religions
-							}
-						}
-					}
-				}
-				add_trait = incompetent_bender
-			}
-			else = { add_trait = competent_bender }
-		}
 	}
 }
 
@@ -362,6 +343,7 @@ province_event = {
 	is_triggered_only = yes
 	
 	immediate = {
+		clr_global_flag = avatar_interregnum
 		create_character = {
 			age = 16
 			female = 50 #50% chance of being a girl
@@ -373,8 +355,10 @@ province_event = {
 				learning = 10
 			}
 			dynasty = actually_culture
+			religion = ROOT
+			culture = ROOT
 			random_traits = yes
-			add_trait = avatar
+			trait = avatar
 		}
 		new_character = {
 			set_character_flag = is_avatar
@@ -390,6 +374,14 @@ province_event = {
 				avatar_earth = { add_trait = avatar_earthbender }
 				avatar_fire = { add_trait = avatar_firebender }
 				avatar_air = { add_trait = avatar_airbender }
+			}
+			
+			trigger_switch = {
+				on_trigger = culture
+				eastern_air_nomad = { set_gender = female }
+				western_air_nomad = { set_gender = female }
+				southern_air_nomad = { set_gender = male }
+				northern_air_nomad = { set_gender = male }
 			}
 			
 			if = {
@@ -690,6 +682,8 @@ character_event = { #Spawn non-historical Roku
 	is_triggered_only = yes
 	
 	immediate = {
+		clr_global_flag = avatar_interregnum
+		clr_global_flag = avatar_next_roku
 		create_character = {
 			age = 3
 			name = "Roku"
@@ -767,6 +761,8 @@ character_event = { #Aang is born
 	is_triggered_only = yes
 	
 	immediate = {
+		clr_global_flag = avatar_interregnum
+		clr_global_flag = avatar_next_aang
 		create_character = {
 			age = 3
 			name = "Aang"
@@ -840,6 +836,8 @@ character_event = { #Spawn Korra
 	is_triggered_only = yes
 	
 	immediate = {
+		clr_global_flag = avatar_interregnum
+		clr_global_flag = avatar_next_korra
 		create_character = {
 			age = 0
 			name = "Korra"
@@ -974,6 +972,10 @@ character_event = { #Set Avatar event target
 	
 	immediate = {
 		save_global_event_target_as = the_avatar
+		clr_global_flag = avatar_interregnum #There's a living Avatar
+		clr_global_flag = avatar_next_roku
+		clr_global_flag = avatar_next_aang
+		clr_global_flag = avatar_next_korra
 		if = {
 			limit = { trait = avatar } #Don't give away unrevealed avatars
 			set_special_character_title = AVATAR_TITLE
@@ -1006,6 +1008,16 @@ character_event = { #Avatar maintainence
 	is_triggered_only = yes #Fired on yearly pulse
 	
 	immediate = {
+		
+		if = { #Set up reincarnation events, once per Avatar
+			limit = {
+				age = 18
+				has_global_flag = previous_avatar_known
+				NOT = { has_character_flag = avatar_felt_past_lives }
+			}
+			set_character_flag = avatar_felt_past_lives
+			character_event = { id = NAE.601 }
+		}
 		
 		if = {
 			limit = {
@@ -2966,14 +2978,17 @@ character_event = { #Avatar landed announcement
 }
 
 ## AVATAR FLAVOUR ##
-character_event = { #Ping event off player for Avatar reincarnation scoping
+character_event = { #Only here for older saves that still have it queued: remembers the dead Avatar so NAE.100 can fire NAE.601
 	id = NAE.600
 	hide_window = yes
 	
-	is_triggered_only = yes ##Fired (many many years later) from the Avatar's on_death event
+	is_triggered_only = yes
+	
+	trigger = { NOT = { has_global_flag = previous_avatar_known } }
 	
 	immediate = {
-		event_target:the_avatar = { character_event = { id = NAE.601 } }
+		FROM = { save_global_event_target_as = previous_avatar }
+		set_global_flag = previous_avatar_known
 	}
 }
 
@@ -2982,7 +2997,7 @@ character_event = { #Avatar feels the weight of their past lives
 	desc = NAE.601.D
 	title = NAE.601.T
 	picture = GFX_evt_air_temple_sanctuary_statues
-	portrait = FROMFROM #This should be the dead avatar!
+	portrait = event_target:previous_avatar
 	border = GFX_event_normal_frame_avatar
 	
 	is_triggered_only = yes
@@ -2991,9 +3006,9 @@ character_event = { #Avatar feels the weight of their past lives
 		name = NAE.601.OPTA
 		custom_tooltip = {
 			text = NAE.601.TT1
-			set_reincarnation = FROMFROM
+			set_reincarnation = event_target:previous_avatar
 		}
-		copy_random_personality_trait = FROMFROM
+		copy_random_personality_trait = event_target:previous_avatar
 	}
 	
 	option = { #I refuse to be anyone except my own person!
