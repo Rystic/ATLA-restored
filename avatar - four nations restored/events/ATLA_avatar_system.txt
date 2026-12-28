@@ -164,7 +164,7 @@ character_event = { #Avatar nobility check
 		add_trait = unrevealedavatar
 		upgrade_bending_effect = yes
 		change_learning = 2
-		save_persistent_event_target = { name = the_avatar scope = THIS }
+		save_global_event_target_as = the_avatar
 		clr_global_flag = avatar_interregnum
 	}
 }
@@ -277,7 +277,7 @@ character_event = { #Spawn peasant avatar - always prefer their own religion/cul
 			set_character_flag = no_court_invites
 			remove_all_negative_congenital_traits_effect = yes
 			remove_lifestyle_trait_effect = yes
-			save_persistent_event_target = { name = the_avatar scope = THIS }
+			save_global_event_target_as = the_avatar
 			narrative_event = { id = NAE.006 days = 3 }
 
 			trigger_switch = {
@@ -381,7 +381,7 @@ province_event = {
 			set_character_flag = no_court_invites
 			remove_all_negative_congenital_traits_effect = yes
 			remove_lifestyle_trait_effect = yes
-			save_persistent_event_target = { name = the_avatar scope = THIS }
+			save_global_event_target_as = the_avatar
 			narrative_event = { id = NAE.006 days = 3 }
 			
 			trigger_switch = {
@@ -711,7 +711,7 @@ character_event = { #Spawn non-historical Roku
 			set_character_flag = is_roku
 			set_character_flag = is_avatar
 			set_character_flag = no_court_invites
-			save_persistent_event_target = { name = the_avatar scope = THIS }
+			save_global_event_target_as = the_avatar
 			
 		}
 	}
@@ -788,7 +788,7 @@ character_event = { #Aang is born
 			set_character_flag = is_aang
 			set_character_flag = is_avatar
 			set_character_flag = no_court_invites
-			save_persistent_event_target = { name = the_avatar scope = THIS }
+			save_global_event_target_as = the_avatar
 		}
 		
 	}
@@ -861,7 +861,7 @@ character_event = { #Spawn Korra
 			set_character_flag = is_korra
 			set_character_flag = is_avatar
 			set_character_flag = no_court_invites
-			save_persistent_event_target = { name = the_avatar scope = THIS }
+			save_global_event_target_as = the_avatar
 		}
 	}
 	
@@ -968,11 +968,16 @@ character_event = { #Set Avatar event target
 	
 	has_character_flag = is_avatar
 	
-	is_triggered_only = yes #Fired on_chronicle_start
+	is_triggered_only = yes #Fired on_chronicle_start (player only) and on_startup (everyone, and on loading a save)
+	
+	trigger = { is_alive = yes }
 	
 	immediate = {
-		save_persistent_event_target = { name = the_avatar scope = THIS }
-		set_special_character_title = AVATAR_TITLE
+		save_global_event_target_as = the_avatar
+		if = {
+			limit = { trait = avatar } #Don't give away unrevealed avatars
+			set_special_character_title = AVATAR_TITLE
+		}
 	}
 }
 
@@ -2068,7 +2073,7 @@ character_event = { #Avatar breakout follow-up
 	id = NAE.112
 	desc = NAE.112.D
 	picture = GFX_evt_avatar_resist
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_war
 	
 	is_triggered_only = yes
@@ -2393,14 +2398,14 @@ character_event = { #Landed Avatar set-up
 letter_event = { #Avatar offered land response - cannot be offered if they wouldn't accept
 	id = NAE.402
 	desc = NAE.402.D
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_letter_frame_avatar
 	
 	is_triggered_only = yes #see "offer_avatar_land" decision
 	
 	option = {
 		name = NAE.402.OPTA
-		persistent_event_target:the_avatar = { set_defacto_liege = ROOT }
+		event_target:the_avatar = { set_defacto_liege = ROOT }
 		random_demesne_title = {
 			limit = {
 				tier = COUNT
@@ -2417,11 +2422,11 @@ letter_event = { #Avatar offered land response - cannot be offered if they would
 					}
 				}
 			}
-			gain_title_plus_barony_if_unlanded = persistent_event_target:the_avatar
-			duchy = { grant_title = persistent_event_target:the_avatar }
+			gain_title_plus_barony_if_unlanded = event_target:the_avatar
+			duchy = { grant_title = event_target:the_avatar }
 		}
 		wealth = -200
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			character_event = { id = NAE.401 days = 21 }
 			wealth = 200
 			add_friend = ROOT
@@ -2429,7 +2434,7 @@ letter_event = { #Avatar offered land response - cannot be offered if they would
 	}
 	option = {
 		name = NAE.402.OPTB
-		persistent_event_target:the_avatar = { set_defacto_liege = ROOT }
+		event_target:the_avatar = { set_defacto_liege = ROOT }
 		random_demesne_title = {
 			limit = {
 				tier = COUNT
@@ -2446,11 +2451,11 @@ letter_event = { #Avatar offered land response - cannot be offered if they would
 					}
 				}
 			}
-			gain_title_plus_barony_if_unlanded = persistent_event_target:the_avatar
-			duchy = { grant_title = persistent_event_target:the_avatar }
+			gain_title_plus_barony_if_unlanded = event_target:the_avatar
+			duchy = { grant_title = event_target:the_avatar }
 		}
 		wealth = -200
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			character_event = { id = NAE.401 days = 21 }
 			wealth = 200
 			add_friend = ROOT
@@ -2458,7 +2463,7 @@ letter_event = { #Avatar offered land response - cannot be offered if they would
 	}
 	option = {
 		name = NAE.402.OPTC
-		persistent_event_target:the_avatar = { set_defacto_liege = ROOT }
+		event_target:the_avatar = { set_defacto_liege = ROOT }
 		random_demesne_title = {
 			limit = {
 				tier = COUNT
@@ -2475,11 +2480,11 @@ letter_event = { #Avatar offered land response - cannot be offered if they would
 					}
 				}
 			}
-			gain_title_plus_barony_if_unlanded = persistent_event_target:the_avatar
-			duchy = { grant_title = persistent_event_target:the_avatar }
+			gain_title_plus_barony_if_unlanded = event_target:the_avatar
+			duchy = { grant_title = event_target:the_avatar }
 		}
 		wealth = -200
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			character_event = { id = NAE.401 days = 21 }
 			wealth = 200
 			add_friend = ROOT
@@ -2488,13 +2493,13 @@ letter_event = { #Avatar offered land response - cannot be offered if they would
 	option = {
 		name = NAE.402.OPTD
 		reverse_opinion = {
-			who = persistent_event_target:the_avatar
+			who = event_target:the_avatar
 			modifier = opinion_irritated
 			years = 5
 		}
 	}
 	
-	after = { persistent_event_target:the_avatar = { clr_character_flag = avatar_considering_candidate } } 
+	after = { event_target:the_avatar = { clr_character_flag = avatar_considering_candidate } } 
 }
 
 letter_event = { #Avatar leaves their liege to wander
@@ -2513,7 +2518,7 @@ letter_event = { #Avatar leaves their liege to wander
 letter_event = { #Avatar demands independence
 	id = NAE.404
 	desc = NAE.404.D
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_letter_frame_avatar
 	
 	is_triggered_only = yes
@@ -2522,11 +2527,11 @@ letter_event = { #Avatar demands independence
 		name = NAE.404.OPTA
 		if = {
 			limit = { independent = yes }
-			persistent_event_target:the_avatar = { set_defacto_liege = THIS }
+			event_target:the_avatar = { set_defacto_liege = THIS }
 		}
 		else = {
 			liege = {
-				set_defacto_vassal = persistent_event_target:the_avatar
+				set_defacto_vassal = event_target:the_avatar
 				letter_event = { id = NAE.404 } 
 			}
 		}
@@ -2534,7 +2539,7 @@ letter_event = { #Avatar demands independence
 	
 	option = { #Over my dead body!
 		name = NAE.404.OPTB
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			set_character_flag = avatar_settled #Either way, won't leave again
 			unsafe_war = {
 				target = liege
@@ -2924,7 +2929,7 @@ character_event = { #Avatar landed announcement
 	id = NAE.409
 	desc = NAE.409.D
 	title = NAE.409.T
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	picture = GFX_evt_noble_house
 	border = GFX_event_normal_frame_avatar
 		
@@ -2958,7 +2963,7 @@ character_event = { #Ping event off player for Avatar reincarnation scoping
 	is_triggered_only = yes ##Fired (many many years later) from the Avatar's on_death event
 	
 	immediate = {
-		persistent_event_target:the_avatar = { character_event = { id = NAE.601 } }
+		event_target:the_avatar = { character_event = { id = NAE.601 } }
 	}
 }
 

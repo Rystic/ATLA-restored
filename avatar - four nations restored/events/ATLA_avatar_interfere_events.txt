@@ -237,7 +237,7 @@ character_event = { #Avatar wander prompt
 letter_event = { #Avatar makes peace
 	id = NAE.201
 	desc = NAE.201.D
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_letter_frame_avatar
 	
 	only_independent = yes
@@ -263,27 +263,27 @@ letter_event = { #Avatar makes peace
 		days = 1
 		modifier = {
 			factor = 1.2
-			persistent_event_target:the_avatar = { has_education_diplomacy_trigger = yes }
+			event_target:the_avatar = { has_education_diplomacy_trigger = yes }
 		}
 		modifier = {
 			factor = 1.1
-			persistent_event_target:the_avatar = { has_benevolent_trait_trigger = yes }
+			event_target:the_avatar = { has_benevolent_trait_trigger = yes }
 		}
 		modifier = {
 			factor = 1.2
-			persistent_event_target:the_avatar = { is_benevolent_trigger = yes }
+			event_target:the_avatar = { is_benevolent_trigger = yes }
 		}
 		modifier = {
 			factor = 1.2
-			persistent_event_target:the_avatar = { has_pleasant_trait_trigger = yes }
+			event_target:the_avatar = { has_pleasant_trait_trigger = yes }
 		}
 		modifier = {
 			factor = 1.4
-			persistent_event_target:the_avatar = { pacifist = yes }
+			event_target:the_avatar = { pacifist = yes }
 		}
 		modifier = {
 			factor = 0
-			persistent_event_target:the_avatar = {
+			event_target:the_avatar = {
 				OR = {
 					ai = no
 					trait = bad_avatar
@@ -309,23 +309,23 @@ letter_event = { #Avatar makes peace
 		ai_chance = {
 			factor = 70
 			modifier = { #Scales with Avatar's diplomacy score
-				persistent_event_target:the_avatar = { diplomacy = 12 }
+				event_target:the_avatar = { diplomacy = 12 }
 				factor = 1.1
 			}
 			modifier = {
-				persistent_event_target:the_avatar = { diplomacy = 16 }
+				event_target:the_avatar = { diplomacy = 16 }
 				factor = 1.2
 			}
 			modifier = {
-				persistent_event_target:the_avatar = { diplomacy = 21 }
+				event_target:the_avatar = { diplomacy = 21 }
 				factor = 1.3
 			}
 			modifier = {
-				persistent_event_target:the_avatar = { diplomacy = 26 }
+				event_target:the_avatar = { diplomacy = 26 }
 				factor = 1.4
 			}
 			modifier = {
-				persistent_event_target:the_avatar = { diplomacy = 31 }
+				event_target:the_avatar = { diplomacy = 31 }
 				factor = 1.5
 			}
 		}
@@ -333,7 +333,7 @@ letter_event = { #Avatar makes peace
 	
 	option = { #Refuse to end wars
 		name = NAE.201.OPTB
-		add_rival = persistent_event_target:the_avatar
+		add_rival = event_target:the_avatar
 		
 		ai_chance = {
 			factor = 30
@@ -342,7 +342,7 @@ letter_event = { #Avatar makes peace
 				factor = 5
 			}
 			modifier = {
-				persistent_event_target:the_avatar = { diplomacy < 8 }
+				event_target:the_avatar = { diplomacy < 8 }
 				factor = 2
 			}
 			modifier = {
@@ -358,14 +358,14 @@ letter_event = { #Avatar makes peace
 	
 	after = {
 		clr_global_flag = avatar_available
-		persistent_event_target:the_avatar = { character_event = { id = NAE.200 } } #Avatar wander prompt
+		event_target:the_avatar = { character_event = { id = NAE.200 } } #Avatar wander prompt
 	}
 }
 
 letter_event = { #Avatar stomps heresy
 	id = NAE.202
 	desc = NAE.202.D
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_letter_frame_avatar
 	
 	only_playable = yes
@@ -394,23 +394,23 @@ letter_event = { #Avatar stomps heresy
 		days = 1
 		
 		modifier = {
-			persistent_event_target:the_avatar = { has_heresies = yes } #Avatar more likely to go help if they know how heresy problems feel
+			event_target:the_avatar = { has_heresies = yes } #Avatar more likely to go help if they know how heresy problems feel
 			factor = 1.1
 		}
 		modifier = {
-			persistent_event_target:the_avatar = { has_education_learning_trigger = yes }
+			event_target:the_avatar = { has_education_learning_trigger = yes }
 			factor = 1.8
 		}
 		modifier = {
-			persistent_event_target:the_avatar = { trait = theologian }
+			event_target:the_avatar = { trait = theologian }
 			factor = 1.4
 		}
 		modifier = {
-			persistent_event_target:the_avatar = { learning < 14 }
+			event_target:the_avatar = { learning < 14 }
 			factor = 0.5
 		}
 		modifier = {
-			persistent_event_target:the_avatar = {
+			event_target:the_avatar = {
 				OR = {
 					ai = no
 					trait = bad_avatar
@@ -424,8 +424,8 @@ letter_event = { #Avatar stomps heresy
 	option = { #Accept help
 		name = NAE.ACCEPT.OPT
 		if = {
-			limit = { persistent_event_target:the_avatar = { is_ruler = no } }
-			persistent_event_target:the_avatar = {
+			limit = { event_target:the_avatar = { is_ruler = no } }
+			event_target:the_avatar = {
 				set_defacto_liege = ROOT
 				opinion = {
 					who = ROOT
@@ -452,7 +452,7 @@ letter_event = { #Avatar stomps heresy
 			abandon_heresy = yes
 		}
 		any_player = { character_event = { id = NAE.502 } }
-		persistent_event_target:the_avatar = { letter_event = { id = NAE.551 } }
+		event_target:the_avatar = { letter_event = { id = NAE.551 } }
 		ai_chance = { factor = 90 }
 	}
 	
@@ -464,7 +464,7 @@ letter_event = { #Avatar stomps heresy
 				ai = no
 			}
 		}
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			opinion = {
 				who = ROOT
 				name = opinion_did_not_trust_me
@@ -496,7 +496,7 @@ letter_event = { #Avatar stomps heresy
 letter_event = { #Avatar helps the raided
 	id = NAE.203
 	desc = NAE.203.D
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_letter_frame_avatar
 	
 	only_independent = yes
@@ -516,23 +516,23 @@ letter_event = { #Avatar helps the raided
 		days = 1
 		
 		modifier = {
-			persistent_event_target:the_avatar = { is_allowed_to_loot = yes }
+			event_target:the_avatar = { is_allowed_to_loot = yes }
 			factor = 0.5
 		}
 		modifier = {
-			persistent_event_target:the_avatar = { has_education_martial_trigger = yes }
+			event_target:the_avatar = { has_education_martial_trigger = yes }
 			factor = 1.8
 		}
 		modifier = {
-			persistent_event_target:the_avatar = { ai_honor = 20 }
+			event_target:the_avatar = { ai_honor = 20 }
 			factor = 1.4
 		}
 		modifier = {
-			persistent_event_target:the_avatar = { martial < 14 }
+			event_target:the_avatar = { martial < 14 }
 			factor = 0.5
 		}
 		modifier = {
-			persistent_event_target:the_avatar = {
+			event_target:the_avatar = {
 				OR = {
 					ai = no
 					trait = bad_avatar
@@ -546,8 +546,8 @@ letter_event = { #Avatar helps the raided
 	option = { #Accept help
 		name = NAE.ACCEPT.OPT
 		if = {
-			limit = { persistent_event_target:the_avatar = { is_ruler = no } }
-			persistent_event_target:the_avatar = {
+			limit = { event_target:the_avatar = { is_ruler = no } }
+			event_target:the_avatar = {
 				set_defacto_liege = ROOT
 				opinion = {
 					who = ROOT
@@ -559,8 +559,8 @@ letter_event = { #Avatar helps the raided
 		else = {
 			spawn_great_commander_effect = yes
 			new_character = {
-				culture = persistent_event_target:the_avatar
-				religion = persistent_event_target:the_avatar
+				culture = event_target:the_avatar
+				religion = event_target:the_avatar
 			}
 		}
 		spawn_unit = {
@@ -584,7 +584,7 @@ letter_event = { #Avatar helps the raided
 	option = { #Refuse
 		name = NAE.REFUSE.OPT
 		trigger = { ai = no }
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			opinion = {
 				who = ROOT
 				name = opinion_did_not_trust_me
@@ -621,23 +621,23 @@ character_event = { #Avatar protects a plot victim - uniquely, this targets plot
 		days = 1
 		
 		modifier = {
-			persistent_event_target:the_avatar = { has_benevolent_trait_trigger = yes } 
+			event_target:the_avatar = { has_benevolent_trait_trigger = yes } 
 			factor = 1.2
 		}
 		modifier = {
-			persistent_event_target:the_avatar = { has_education_intrigue_trigger = yes }
+			event_target:the_avatar = { has_education_intrigue_trigger = yes }
 			factor = 1.8
 		}
 		modifier = {
-			persistent_event_target:the_avatar = { trait = schemer }
+			event_target:the_avatar = { trait = schemer }
 			factor = 1.4
 		}
 		modifier = {
-			persistent_event_target:the_avatar = { intrigue < 14 }
+			event_target:the_avatar = { intrigue < 14 }
 			factor = 0.5
 		}
 		modifier = {
-			persistent_event_target:the_avatar = {
+			event_target:the_avatar = {
 				OR = {
 					ai = no
 					trait = bad_avatar
@@ -656,7 +656,7 @@ character_event = { #Avatar protects a plot victim - uniquely, this targets plot
 letter_event = {
 	id = NAE.205
 	desc = NAE.205.D
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_letter_frame_avatar
 	
 	is_triggered_only = yes #Fired from above event
@@ -664,8 +664,8 @@ letter_event = {
 	option = { #Accept
 		name = NAE.ACCEPT.OPT
 		if = {
-			limit = { persistent_event_target:the_avatar = { is_ruler = no } }
-			persistent_event_target:the_avatar = {
+			limit = { event_target:the_avatar = { is_ruler = no } }
+			event_target:the_avatar = {
 				set_defacto_liege = ROOT
 				opinion = {
 					who = ROOT
@@ -685,8 +685,8 @@ letter_event = {
 				}
 			}	
 			new_character = {
-				culture = persistent_event_target:the_avatar #Sets the faith/culture of the spy to the Avatar's, to mimic being from their court
-				religion = persistent_event_target:the_avatar
+				culture = event_target:the_avatar #Sets the faith/culture of the spy to the Avatar's, to mimic being from their court
+				religion = event_target:the_avatar
 				opinion = {
 					who = ROOT
 					modifier = opinion_loyal_servant
@@ -704,12 +704,12 @@ letter_event = {
 			years = 5
 		}
 		any_player = { character_event = { id = NAE.504 } }
-		persistent_event_target:the_avatar = { letter_event = { id = NAE.551 } }
+		event_target:the_avatar = { letter_event = { id = NAE.551 } }
 	}
 	option = { #Refuse
 		name = NAE.REFUSE.OPT
 		trigger = { ai = no }
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			opinion = {
 				who = ROOT
 				name = opinion_did_not_trust_me
@@ -726,7 +726,7 @@ letter_event = { #Avatar interferes in civil war
 	id = NAE.206
 	desc = NAE.206.D
 	border = GFX_event_letter_frame_avatar
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	
 	is_triggered_only = yes #Fired from bi-yearly avatar intereference block
 	
@@ -748,13 +748,13 @@ letter_event = { #Avatar interferes in civil war
 		
 		modifier = {
 			OR = {
-				persistent_event_target:the_avatar = { has_education_diplomacy_trigger = yes }
-				persistent_event_target:the_avatar = { has_education_martial_trigger = yes }
+				event_target:the_avatar = { has_education_diplomacy_trigger = yes }
+				event_target:the_avatar = { has_education_martial_trigger = yes }
 			}
 			factor = 1.8
 		}
 		modifier = {
-			persistent_event_target:the_avatar = { martial < 14 }
+			event_target:the_avatar = { martial < 14 }
 			factor = 0.5
 		}
 		modifier = {
@@ -762,7 +762,7 @@ letter_event = { #Avatar interferes in civil war
 			factor = 1.5
 		}
 		modifier = {
-			persistent_event_target:the_avatar = {
+			event_target:the_avatar = {
 				OR = {
 					ai = no
 					trait = bad_avatar
@@ -889,7 +889,7 @@ letter_event = { #Avatar interferes in civil war
 			character_event = { id = NAE.2061 years = 5 } #Remove trait
 		}
 		any_player = { character_event = { id = NAE.502 } }
-		persistent_event_target:the_avatar = { character_event = { id = NAE.200 } } #Avatar wander event
+		event_target:the_avatar = { character_event = { id = NAE.200 } } #Avatar wander event
 		clr_global_flag = avatar_available
 		character_event = { id = NAE.2061 years = 5 } #Remove trait
 	}
@@ -908,7 +908,7 @@ letter_event = { #Avatar interferes in rebellion
 	id = NAE.207
 	desc = NAE.207.D
 	border = GFX_event_letter_frame_avatar
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	
 	is_triggered_only = yes #Fired from bi-yearly avatar intereference block
 	
@@ -933,13 +933,13 @@ letter_event = { #Avatar interferes in rebellion
 		
 		modifier = {
 			OR = {
-				persistent_event_target:the_avatar = { has_education_diplomacy_trigger = yes }
-				persistent_event_target:the_avatar = { has_education_martial_trigger = yes }
+				event_target:the_avatar = { has_education_diplomacy_trigger = yes }
+				event_target:the_avatar = { has_education_martial_trigger = yes }
 			}
 			factor = 1.8
 		}
 		modifier = {
-			persistent_event_target:the_avatar = { martial < 14 }
+			event_target:the_avatar = { martial < 14 }
 			factor = 0.5
 		}
 		modifier = {
@@ -947,7 +947,7 @@ letter_event = { #Avatar interferes in rebellion
 			factor = 1.5
 		}
 		modifier = {
-			persistent_event_target:the_avatar = {
+			event_target:the_avatar = {
 				OR = {
 					ai = no
 					trait = bad_avatar
@@ -1041,7 +1041,7 @@ letter_event = { #Avatar interferes in rebellion
 			limit = { rebel = yes }
 			any_war = { end_war = whitepeace }
 		}
-		persistent_event_target:the_avatar = { character_event = { id = NAE.200 } } #Avatar wander prompt
+		event_target:the_avatar = { character_event = { id = NAE.200 } } #Avatar wander prompt
 		clr_global_flag = avatar_available
 		any_player = { character_event = { id = NAE.501 } }
 	}
@@ -1050,7 +1050,7 @@ letter_event = { #Avatar interferes in rebellion
 letter_event = { #Revolter/Revolutionary notified the Avatar is joining them
 	id = NAE.208
 	desc = NAE.208.D
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_letter_frame_avatar
 	
 	is_triggered_only = yes #Fired on the above events
@@ -1058,8 +1058,8 @@ letter_event = { #Revolter/Revolutionary notified the Avatar is joining them
 	option = { #Accept help
 		name = NAE.ACCEPT.OPT
 		if = {
-			limit = { persistent_event_target:the_avatar = { is_ruler = no } }
-			persistent_event_target:the_avatar = {
+			limit = { event_target:the_avatar = { is_ruler = no } }
+			event_target:the_avatar = {
 				set_defacto_liege = ROOT
 				opinion = {
 					who = ROOT
@@ -1071,8 +1071,8 @@ letter_event = { #Revolter/Revolutionary notified the Avatar is joining them
 		else = {
 			spawn_great_commander_effect = yes
 			new_character = {
-				culture = persistent_event_target:the_avatar
-				religion = persistent_event_target:the_avatar
+				culture = event_target:the_avatar
+				religion = event_target:the_avatar
 			}
 		}
 		spawn_unit = {
@@ -1097,7 +1097,7 @@ letter_event = { #Revolter/Revolutionary notified the Avatar is joining them
 	option = { #Refuse
 		name = NAE.REFUSE.OPT
 		trigger = { ai = no }
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			opinion = {
 				who = ROOT
 				name = opinion_did_not_trust_me
@@ -1112,14 +1112,14 @@ letter_event = { #Revolter/Revolutionary notified the Avatar is joining them
 letter_event = { #Avatar aids with succession crisis
 	id = NAE.209
 	desc = {
-		trigger = { persistent_event_target:the_avatar = { is_ruler = no } } #Avatar requests regency - remember, the Avatar is speaking to a child
+		trigger = { event_target:the_avatar = { is_ruler = no } } #Avatar requests regency - remember, the Avatar is speaking to a child
 		text = NAE.209.D1
 	}
 	desc = {
-		trigger = { persistent_event_target:the_avatar = { is_ruler = yes } } #Avatar forges alliance
+		trigger = { event_target:the_avatar = { is_ruler = yes } } #Avatar forges alliance
 		text = NAE.209.D2
 	}
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_letter_frame_avatar
 	
 	only_playable = yes
@@ -1132,7 +1132,7 @@ letter_event = { #Avatar aids with succession crisis
 		has_tyrannical_personality_trigger = no
 		is_hostile_to_avatar_trigger = no
 		OR = {
-			persistent_event_target:the_avatar = { ai = no }
+			event_target:the_avatar = { ai = no }
 			higher_tier_than = DUKE
 			any_vassal = {
 				count = 15 #Check for realm size via vassals - vassals make for the succession crisis!
@@ -1145,11 +1145,11 @@ letter_event = { #Avatar aids with succession crisis
 		days = 1
 		modifier = {
 			factor = 2
-			persistent_event_target:the_avatar = { has_pleasant_personality_trigger = yes }
+			event_target:the_avatar = { has_pleasant_personality_trigger = yes }
 		}
 		modifier = {
 			factor = 0
-			persistent_event_target:the_avatar = {
+			event_target:the_avatar = {
 				OR = {
 					ai = no
 					trait = bad_avatar
@@ -1163,9 +1163,9 @@ letter_event = { #Avatar aids with succession crisis
 		name = NAE.ACCEPT.OPT
 		if = {
 			limit = {
-				persistent_event_target:the_avatar = { is_ruler = yes }
+				event_target:the_avatar = { is_ruler = yes }
 			}
-			persistent_event_target:the_avatar = {
+			event_target:the_avatar = {
 				set_guardian = ROOT
 				letter_event = { id = NAE.551 }
 				add_alliance = {
@@ -1175,7 +1175,7 @@ letter_event = { #Avatar aids with succession crisis
 			}
 		}
 		else = {
-			persistent_event_target:the_avatar = {
+			event_target:the_avatar = {
 				set_defacto_liege = ROOT
 				give_minor_title = title_appointed_regent
 				opinion = {
@@ -1190,7 +1190,7 @@ letter_event = { #Avatar aids with succession crisis
 	option = { #Refuse
 		name = NAE.REFUSE.OPT
 		trigger = { ai = no }
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			opinion = {
 				who = ROOT
 				name = opinion_did_not_trust_me
@@ -1207,7 +1207,7 @@ character_event = { #Avatar arrives to deal with murderer
 	id = NAE.210
 	desc = NAE.210.D
 	picture = GFX_evt_conflict
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_avatar
 	
 	only_playable = yes
@@ -1219,16 +1219,16 @@ character_event = { #Avatar arrives to deal with murderer
 	is_triggered_only = yes #Fired bi-yearly in the 'Avatar intereference' block
 	
 	trigger = {
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			has_severe_disability_trigger = no
 			has_injury_trigger = no
 			has_disease_trigger = no
 			any_friend = { trait = team_avatar }
 		}
 		OR = {
-			persistent_event_target:the_avatar = { ai = no }
+			event_target:the_avatar = { ai = no }
 			any_kill_list_character = { count = 20 }
-			is_rival = persistent_event_target:the_avatar
+			is_rival = event_target:the_avatar
 			AND = {
 				has_character_modifier = known_murderer
 				any_kill_list_character = { count = 10 }
@@ -1248,7 +1248,7 @@ character_event = { #Avatar arrives to deal with murderer
 		}
 		modifier = {
 			factor = 1.5
-			persistent_event_target:the_avatar = {
+			event_target:the_avatar = {
 				OR = {
 					has_education_martial_trigger = yes
 					has_education_intrigue_trigger = yes
@@ -1257,7 +1257,7 @@ character_event = { #Avatar arrives to deal with murderer
 		}
 		modifier = {
 			factor = 0
-			persistent_event_target:the_avatar = {
+			event_target:the_avatar = {
 				OR = {
 					ai = no
 					trait = bad_avatar
@@ -1269,7 +1269,7 @@ character_event = { #Avatar arrives to deal with murderer
 	
 	option = { #Duel the Avatar
 		name = NAE.210.OPTA
-		persistent_event_target:the_avatar = { save_event_target_as = challenger }
+		event_target:the_avatar = { save_event_target_as = challenger }
 		
 		ai_chance = {
 			factor = 10
@@ -1284,7 +1284,7 @@ character_event = { #Avatar arrives to deal with murderer
 			modifier = {
 				factor = 0.2
 				combat_rating_diff = { #Less likely if they're hopelessly outmatched
-					character = persistent_event_target:the_avatar
+					character = event_target:the_avatar
 					value < -30
 				}
 			}
@@ -1301,7 +1301,7 @@ character_event = { #Avatar arrives to deal with murderer
 			apply_degree_of_dishonorable_duel_effect = yes
 			pacifists_lose_piety_effect = yes
 			
-			persistent_event_target:the_avatar = {
+			event_target:the_avatar = {
 				any_friend = {
 					limit = { trait = team_avatar }
 					
@@ -1343,21 +1343,21 @@ character_event = { #Avatar arrives to deal with murderer
 			limit = { has_minor_title = title_commander }
 			death = { #Strictly speaking Aang shouldn't do this, he's uniquely pacifistic, but he's thrown people off mountains.
 				death_reason = death_battle
-				killer = persistent_event_target:the_avatar
+				killer = event_target:the_avatar
 			}
 		}
 		random_courtier = { #Do this two more times
 			limit = { has_minor_title = title_commander }
 			death = {
 				death_reason = death_battle
-				killer = persistent_event_target:the_avatar
+				killer = event_target:the_avatar
 			}
 		}
 		random_courtier = {
 			limit = { has_minor_title = title_commander }
 			death = {
 				death_reason = death_battle
-				killer = persistent_event_target:the_avatar
+				killer = event_target:the_avatar
 			}
 		}
 		
@@ -1386,7 +1386,7 @@ character_event = { #Avatar arrives to deal with murderer
 	}
 	
 	after = {
-		persistent_event_target:the_avatar = { character_event = { id = NAE.211 } }
+		event_target:the_avatar = { character_event = { id = NAE.211 } }
 		clr_global_flag = avatar_available
 	}
 }
@@ -1441,7 +1441,7 @@ character_event = { #Follow up from the above event
 letter_event = { #Avatar helps with economy
 	id = NAE.212
 	desc = NAE.212.D
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_letter_frame_avatar
 	
 	only_playable = yes
@@ -1453,7 +1453,7 @@ letter_event = { #Avatar helps with economy
 	trigger = {
 		is_hostile_to_avatar_trigger = no
 		OR = {
-			persistent_event_target:the_avatar = { ai = no }
+			event_target:the_avatar = { ai = no }
 			scaled_wealth = -1.5 #Has to be in a LOT of debt
 		}
 		NOT = { any_realm_character = { has_character_flag = is_avatar } }
@@ -1463,7 +1463,7 @@ letter_event = { #Avatar helps with economy
 		days = 1
 		modifier = {
 			factor = 1.5
-			persistent_event_target:the_avatar = { has_education_stewardship_trigger = yes }
+			event_target:the_avatar = { has_education_stewardship_trigger = yes }
 		}
 		modifier = {
 			factor = 0.3
@@ -1479,15 +1479,15 @@ letter_event = { #Avatar helps with economy
 		}
 		modifier = {
 			factor = 1.2
-			persistent_event_target:the_avatar = { has_pleasant_trait_trigger = yes }
+			event_target:the_avatar = { has_pleasant_trait_trigger = yes }
 		}
 		modifier = {
 			factor = 1.4
-			persistent_event_target:the_avatar = { pacifist = yes }
+			event_target:the_avatar = { pacifist = yes }
 		}
 		modifier = {
 			factor = 0
-			persistent_event_target:the_avatar = {
+			event_target:the_avatar = {
 				OR = {
 					ai = no
 					trait = bad_avatar
@@ -1512,8 +1512,8 @@ letter_event = { #Avatar helps with economy
 		any_player = { character_event = { id = NAE.507 } }
 		
 		if = {
-			limit = { persistent_event_target:the_avatar = { is_ruler = no } }
-			persistent_event_target:the_avatar = {
+			limit = { event_target:the_avatar = { is_ruler = no } }
+			event_target:the_avatar = {
 				set_defacto_liege = ROOT
 				opinion = {
 					who = ROOT
@@ -1526,8 +1526,8 @@ letter_event = { #Avatar helps with economy
 			create_random_steward = {
 				random_traits = yes
 				female = 50
-				culture = persistent_event_target:the_avatar
-				religion = persistent_event_target:the_avatar
+				culture = event_target:the_avatar
+				religion = event_target:the_avatar
 			}
 			new_character = {
 				opinion = {
@@ -1536,14 +1536,14 @@ letter_event = { #Avatar helps with economy
 				}
 				remove_all_negative_congenital_traits_effect = yes
 			}
-			persistent_event_target:the_avatar = { letter_event = { id = NAE.551 } }
+			event_target:the_avatar = { letter_event = { id = NAE.551 } }
 		}
 	}
 	
 	option = { #Refuse
 		name = NAE.REFUSE.OPT
 		trigger = { ai = no }
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			opinion = {
 				who = ROOT
 				name = opinion_did_not_trust_me
@@ -1560,7 +1560,7 @@ character_event = { #Avatar teaches a court
 	id = NAE.213
 	desc = NAE.213.D
 	picture = GFX_evt_waterbending_master
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_avatar
 	
 	only_playable = yes
@@ -1578,23 +1578,23 @@ character_event = { #Avatar teaches a court
 		days = 1
 		modifier = {
 			factor = 1.4
-			persistent_event_target:the_avatar = { has_education_learning_trigger = yes }
+			event_target:the_avatar = { has_education_learning_trigger = yes }
 		}
 		modifier = {
 			factor = 1.4
-			persistent_event_target:the_avatar = { has_pleasant_personality_trigger = yes }
+			event_target:the_avatar = { has_pleasant_personality_trigger = yes }
 		}
 		modifier = {
 			factor = 1.4
-			persistent_event_target:the_avatar = { has_pleasant_trait_trigger = yes }
+			event_target:the_avatar = { has_pleasant_trait_trigger = yes }
 		}
 		modifier = {
 			factor = 1.4
-			persistent_event_target:the_avatar = { pacifist = yes }
+			event_target:the_avatar = { pacifist = yes }
 		}
 		modifier = {
 			factor = 0
-			persistent_event_target:the_avatar = {
+			event_target:the_avatar = {
 				OR = {
 					ai = no
 					trait = bad_avatar
@@ -1609,8 +1609,8 @@ character_event = { #Avatar teaches a court
 		custom_tooltip = {
 			text = NAE.213.TT
 			if = {
-				limit = { persistent_event_target:the_avatar = { is_ruler = no } }
-				persistent_event_target:the_avatar = {
+				limit = { event_target:the_avatar = { is_ruler = no } }
+				event_target:the_avatar = {
 					set_defacto_liege = ROOT
 					opinion = {
 						who = ROOT
@@ -1658,13 +1658,13 @@ character_event = { #Avatar teaches a court
 			}
 		}
 		any_player = { character_event = { id = NAE.508 } }
-		persistent_event_target:the_avatar = { letter_event = { id = NAE.551 } }
+		event_target:the_avatar = { letter_event = { id = NAE.551 } }
 	}
 	
 	option = { #Refuse
 		name = NAE.REFUSE.OPT
 		trigger = { ai = no }
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			opinion = {
 				who = ROOT
 				name = opinion_did_not_trust_me
@@ -1680,7 +1680,7 @@ character_event = { #Avatar teaches a court
 letter_event = { #Avatar endorses a good character
 	id = NAE.214
 	desc = NAE.214.D
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_letter_frame_avatar
 	is_friendly = yes #Always use compliments
 	
@@ -1695,14 +1695,14 @@ letter_event = { #Avatar endorses a good character
 	
 	trigger = {
 		is_hostile_to_avatar_trigger = no
-		persistent_event_target:the_avatar = { age = 16 }
+		event_target:the_avatar = { age = 16 }
 		NOR = {
 			has_character_modifier = avatars_endorsement
 			any_realm_lord = { trait = avatar }
 			has_global_flag = avatar_interregnum
 		}
 		OR = {
-			persistent_event_target:the_avatar = { ai = no }
+			event_target:the_avatar = { ai = no }
 			AND = {
 				has_vice_trigger = no
 				has_virtue_trigger = yes
@@ -1715,7 +1715,7 @@ letter_event = { #Avatar endorses a good character
 		days = 1
 		modifier = {
 			factor = 0
-			persistent_event_target:the_avatar = {
+			event_target:the_avatar = {
 				OR = {
 					ai = no
 					trait = bad_avatar
@@ -1737,7 +1737,7 @@ letter_event = { #Avatar endorses a good character
 letter_event = { #Avatar rebukes an evil character
 	id = NAE.215
 	desc = NAE.215.D
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_letter_frame_avatar
 	
 	only_playable = yes
@@ -1751,14 +1751,14 @@ letter_event = { #Avatar rebukes an evil character
 	
 	trigger = {
 		is_hostile_to_avatar_trigger = no #Wouldn't care
-		persistent_event_target:the_avatar = { age = 16 }
+		event_target:the_avatar = { age = 16 }
 		NOR = {
 			has_character_modifier = avatars_condemnation
 			any_realm_lord = { trait = avatar }
 			has_global_flag = avatar_interregnum
 		}
 		OR = {
-			persistent_event_target:the_avatar = { ai = no }
+			event_target:the_avatar = { ai = no }
 			AND = {
 				has_vice_trigger = yes
 				has_virtue_trigger = no
@@ -1771,7 +1771,7 @@ letter_event = { #Avatar rebukes an evil character
 		days = 1
 		modifier = {
 			factor = 0
-			persistent_event_target:the_avatar = {
+			event_target:the_avatar = {
 				OR = {
 					ai = no
 					trait = bad_avatar
@@ -1793,7 +1793,7 @@ letter_event = { #Avatar rebukes an evil character
 letter_event = { #Avatar cleans up a duke-tier character
 	id = NAE.216
 	desc = NAE.216.D
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_letter_frame_avatar
 	
 	only_playable = yes
@@ -1817,23 +1817,23 @@ letter_event = { #Avatar cleans up a duke-tier character
 		}
 		modifier = {
 			factor = 1.2
-			persistent_event_target:the_avatar = { trait = diligent }
+			event_target:the_avatar = { trait = diligent }
 		}
 		modifier = {
 			factor = 1.2
-			persistent_event_target:the_avatar = { trait = charitable }
+			event_target:the_avatar = { trait = charitable }
 		}
 		modifier = {
 			factor = 1.2
-			persistent_event_target:the_avatar = { trait = proud }
+			event_target:the_avatar = { trait = proud }
 		}
 		modifier = {
 			factor = 1.2
-			persistent_event_target:the_avatar = { trait = wroth }
+			event_target:the_avatar = { trait = wroth }
 		}
 		modifier = {
 			factor = 0
-			persistent_event_target:the_avatar = {
+			event_target:the_avatar = {
 				OR = {
 					ai = no
 					trait = bad_avatar
@@ -1887,8 +1887,8 @@ letter_event = { #Avatar cleans up a duke-tier character
 			}
 		}
 		if = {
-			limit = { persistent_event_target:the_avatar = { is_ruler = no } }
-			persistent_event_target:the_avatar = {
+			limit = { event_target:the_avatar = { is_ruler = no } }
+			event_target:the_avatar = {
 				set_defacto_liege = ROOT
 				opinion = {
 					who = ROOT
@@ -1898,13 +1898,13 @@ letter_event = { #Avatar cleans up a duke-tier character
 			}
 		}
 		any_player = { character_event = { id = NAE.509 } }
-		persistent_event_target:the_avatar = { letter_event = { id = NAE.551 } }
+		event_target:the_avatar = { letter_event = { id = NAE.551 } }
 	}
 	
 	option = { #Refuse
 		name = NAE.REFUSE.OPT
 		trigger = { ai = no }
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			opinion = {
 				who = ROOT
 				name = opinion_did_not_trust_me
@@ -1920,7 +1920,7 @@ letter_event = { #Avatar cleans up a duke-tier character
 letter_event = { #Player Avatar enforces peace - much looser requirements!
 	id = NAE.217
 	desc = NAE.201.D
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_letter_frame_avatar
 	
 	is_triggered_only = yes #Fired from player avatar decision - all filters are in the decision
@@ -1943,28 +1943,28 @@ letter_event = { #Player Avatar enforces peace - much looser requirements!
 			add_trait = avatars_peace_trait
 		}
 		any_player = { character_event = { id = NAE.501 } }
-		persistent_event_target:the_avatar = { letter_event = { id = NAE.551 } }
+		event_target:the_avatar = { letter_event = { id = NAE.551 } }
 		
 		ai_chance = {
 			factor = 70
 			modifier = { #Scales with Avatar's diplomacy score
-				persistent_event_target:the_avatar = { diplomacy = 12 }
+				event_target:the_avatar = { diplomacy = 12 }
 				factor = 1.1
 			}
 			modifier = {
-				persistent_event_target:the_avatar = { diplomacy = 16 }
+				event_target:the_avatar = { diplomacy = 16 }
 				factor = 1.2
 			}
 			modifier = {
-				persistent_event_target:the_avatar = { diplomacy = 21 }
+				event_target:the_avatar = { diplomacy = 21 }
 				factor = 1.3
 			}
 			modifier = {
-				persistent_event_target:the_avatar = { diplomacy = 26 }
+				event_target:the_avatar = { diplomacy = 26 }
 				factor = 1.4
 			}
 			modifier = {
-				persistent_event_target:the_avatar = { diplomacy = 31 }
+				event_target:the_avatar = { diplomacy = 31 }
 				factor = 1.5
 			}
 		}
@@ -1972,7 +1972,7 @@ letter_event = { #Player Avatar enforces peace - much looser requirements!
 	
 	option = { #Refuse to end wars
 		name = NAE.201.OPTA
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			letter_event = { id = NAE.552 }
 		}
 		
@@ -1983,7 +1983,7 @@ letter_event = { #Player Avatar enforces peace - much looser requirements!
 				factor = 5
 			}
 			modifier = {
-				persistent_event_target:the_avatar = { diplomacy < 8 }
+				event_target:the_avatar = { diplomacy < 8 }
 				factor = 2
 			}
 			modifier = {
@@ -2001,7 +2001,7 @@ letter_event = { #Player Avatar enforces peace - much looser requirements!
 letter_event = { #Player Avatar lends support to war - much looser requirements
 	id = NAE.218
 	desc = NAE.218.D
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_letter_frame_avatar
 	
 	is_triggered_only = yes #Fired from decision by player avatar - all filters in event
@@ -2010,8 +2010,8 @@ letter_event = { #Player Avatar lends support to war - much looser requirements
 		name = NAE.ACCEPT.OPT
 		spawn_great_commander_effect = yes
 		new_character = {
-			culture = persistent_event_target:the_avatar
-			religion = persistent_event_target:the_avatar
+			culture = event_target:the_avatar
+			religion = event_target:the_avatar
 		}
 		spawn_unit = {
 			province = capital_scope
@@ -2029,25 +2029,25 @@ letter_event = { #Player Avatar lends support to war - much looser requirements
 			merge = yes
 		}
 		opinion = {
-			who = persistent_event_target:the_avatar
+			who = event_target:the_avatar
 			modifier = opinion_very_grateful_donation
 			years = 2
 		}
 		any_player = { character_event = { id = NAE.505 } }
-		persistent_event_target:the_avatar = { letter_event = { id = NAE.551 } }
+		event_target:the_avatar = { letter_event = { id = NAE.551 } }
 	}
 	
 	option = { #Refuse
 		name = NAE.REFUSE.OPT
 		trigger = { ai = no }
-		persistent_event_target:the_avatar = { letter_event = { id = NAE.552 } }
+		event_target:the_avatar = { letter_event = { id = NAE.552 } }
 	}
 }
 
 letter_event = { #Avatar asks to stay for training
 	id = NAE.219
 	desc = NAE.219
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_letter_frame_avatar
 	
 	is_triggered_only = yes #Fired from wander prompt
@@ -2055,7 +2055,7 @@ letter_event = { #Avatar asks to stay for training
 	option = { #Accept
 		name = NAE.219.OPTA
 		reverse_opinion = {
-			who = persistent_event_target:the_avatar
+			who = event_target:the_avatar
 			modifier = opinion_loyal_servant
 			years = 2
 		}
@@ -2065,7 +2065,7 @@ letter_event = { #Avatar asks to stay for training
 	option = { #Refuse
 		name = NAE.219.OPTB
 		trigger = { ai = no }
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			opinion = {
 				who = ROOT
 				name = opinion_did_not_trust_me
@@ -2141,9 +2141,9 @@ character_event = { #Superhero event randomiser
 					}
 					if = {
 						limit = {
-							persistent_event_target:the_avatar = { is_playable = yes }
+							event_target:the_avatar = { is_playable = yes }
 						}
-						persistent_event_target:the_avatar = {
+						event_target:the_avatar = {
 							make_tributary = {
 								who = new_character
 								tributary_type = permanent
@@ -2255,7 +2255,7 @@ character_event = { #Avatar has destroyed one of your slaver counts
 	id = NAE.222
 	desc = NAE.222.D
 	picture = GFX_evt_avatar_conflict
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_avatar
 	
 	is_triggered_only = yes
@@ -2268,7 +2268,7 @@ character_event = { #Avatar has destroyed one of your slaver counts
 letter_event = { #Avatar harmonises realm - king
 	id = NAE.224
 	desc = NAE.216.D
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_letter_frame_avatar
 	
 	is_triggered_only = yes
@@ -2316,7 +2316,7 @@ letter_event = { #Avatar harmonises realm - king
 				}
 			}
 		}
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			if = {
 				limit = { is_ruler = no }
 				move_character = ROOT
@@ -2375,7 +2375,7 @@ character_event = { #Player Avatar destroys slaver realm - ping event target
 	is_triggered_only = yes
 	
 	immediate = {
-		persistent_event_target:the_avatar = { character_event = { id = NAE.228 } }
+		event_target:the_avatar = { character_event = { id = NAE.228 } }
 	}
 }
 
@@ -2459,7 +2459,7 @@ character_event = { #Avatar arrives in someone's court
 	id = NAE.500
 	desc = NAE.500.D
 	picture = GFX_evt_avatar_conflict
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_avatar
 	notification = yes
 	
@@ -2476,7 +2476,7 @@ character_event = { #Made peace
 	id = NAE.501
 	desc = NAE.501.D
 	picture = GFX_evt_avatar_conflict
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_avatar
 	notification = yes
 	
@@ -2493,7 +2493,7 @@ character_event = { #Purged Heresy
 	id = NAE.502
 	desc = NAE.502.D
 	picture = GFX_evt_avatar_conflict
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_avatar
 	notification = yes
 	
@@ -2510,7 +2510,7 @@ character_event = { #Helps raid victims
 	id = NAE.503
 	desc = NAE.503.D
 	picture = GFX_evt_avatar_conflict
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_avatar
 	notification = yes
 	
@@ -2527,7 +2527,7 @@ character_event = { #Guards plot victim
 	id = NAE.504
 	desc = NAE.504.D
 	picture = GFX_evt_avatar_conflict
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_avatar
 	notification = yes
 	
@@ -2544,7 +2544,7 @@ character_event = { #Joins revolt/rebellion
 	id = NAE.505
 	desc = NAE.505.D
 	picture = GFX_evt_avatar_conflict
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_avatar
 	notification = yes
 	
@@ -2561,7 +2561,7 @@ character_event = { #Wards young ruler
 	id = NAE.506
 	desc = NAE.506.D
 	picture = GFX_evt_avatar_conflict
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_avatar
 	notification = yes
 	
@@ -2578,7 +2578,7 @@ character_event = { #Aids economic crisis
 	id = NAE.507
 	desc = NAE.507.D
 	picture = GFX_evt_avatar_conflict
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_avatar
 	notification = yes
 	
@@ -2595,7 +2595,7 @@ character_event = { #Tutors court
 	id = NAE.508
 	desc = NAE.508.D
 	picture = GFX_evt_avatar_conflict
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_avatar
 	notification = yes
 	
@@ -2612,7 +2612,7 @@ character_event = { #Cleans up realm
 	id = NAE.509
 	desc = NAE.509.D
 	picture = GFX_evt_avatar_conflict
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_avatar
 	notification = yes
 	
@@ -2629,7 +2629,7 @@ character_event = { #Kills Slavers
 	id = NAE.510
 	desc = NAE.510.D
 	picture = GFX_evt_avatar_conflict
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_avatar
 	notification = yes
 	
@@ -2646,7 +2646,7 @@ character_event = { #Sabotages evil ruler
 	id = NAE.515
 	desc = NAE.515.D
 	picture = GFX_evt_avatar_conflict
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_avatar
 	notification = yes
 	
@@ -2663,7 +2663,7 @@ character_event = { #Avatar enters withdrawal
 	id = NAE.516
 	desc = NAE.516.D
 	picture = GFX_evt_avatar_conflict
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_avatar
 	notification = yes
 	
@@ -2680,7 +2680,7 @@ character_event = { #Avatar exits withdrawal
 	id = NAE.517
 	desc = NAE.517.D
 	picture = GFX_evt_avatar_conflict
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_avatar
 	notification = yes
 	
@@ -2761,7 +2761,7 @@ narrative_event = { #Target (and any players) notified of upcoming war
 	}
 
 	after = {
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			set_character_flag = preparing_for_crisis_war
 			set_character_flag = dealing_with_crisis
 		}
@@ -2799,7 +2799,7 @@ character_event = { #Defender gets a small host
 		prestige = 100
 	}
 	
-	after = { persistent_event_target:the_avatar = { character_event = { id = NAE.703 } } }
+	after = { event_target:the_avatar = { character_event = { id = NAE.703 } } }
 }
 
 character_event = { #Avatar troop spawner
@@ -2989,8 +2989,8 @@ narrative_event = { #Ready or not, here war comes!
 			}
 		}
 		tiered_piety_reward_effect = yes
-		join_attacker_wars = persistent_event_target:the_avatar
-		hidden_tooltip = { join_defender_wars = persistent_event_target:the_avatar } #Just in case...
+		join_attacker_wars = event_target:the_avatar
+		hidden_tooltip = { join_defender_wars = event_target:the_avatar } #Just in case...
 		
 		ai_chance = {
 			factor = 60
@@ -3008,7 +3008,7 @@ narrative_event = { #Ready or not, here war comes!
 			modifier = {
 				factor = 3
 				likes_better_than = { #This would be actually quite difficult if you aren't hostile to the avatar
-					who = persistent_event_target:the_avatar
+					who = event_target:the_avatar
 					than = ROOT
 				}
 			}
@@ -3016,7 +3016,7 @@ narrative_event = { #Ready or not, here war comes!
 			modifier = {
 				factor = 1.5
 				opinion = {
-					who = persistent_event_target:the_avatar
+					who = event_target:the_avatar
 					value = 30
 				}
 			}
@@ -3024,7 +3024,7 @@ narrative_event = { #Ready or not, here war comes!
 			modifier = {
 				factor = 1.5
 				opinion = {
-					who = persistent_event_target:the_avatar
+					who = event_target:the_avatar
 					value = 60
 				}
 			}
@@ -3032,7 +3032,7 @@ narrative_event = { #Ready or not, here war comes!
 			modifier = {
 				factor = 1.5
 				opinion = {
-					who = persistent_event_target:the_avatar
+					who = event_target:the_avatar
 					value = 90
 				}
 			}
@@ -3068,7 +3068,7 @@ narrative_event = { #Ready or not, here war comes!
 				factor = 5
 				opinion_diff = { #If you like/dislike them more or less evenly, you won't really care
 					first = ROOT
-					second = persistent_event_target:the_avatar
+					second = event_target:the_avatar
 					value < 20
 				}
 			}
@@ -3136,7 +3136,7 @@ narrative_event = { #Ready or not, here war comes!
 				factor = 3
 				likes_better_than = { #This would be actually quite difficult if you aren't hostile to the avatar
 					who = ROOT
-					than = persistent_event_target:the_avatar
+					than = event_target:the_avatar
 				}
 			}
 			
@@ -3191,7 +3191,7 @@ narrative_event = { #Avatar wins!
 	}
 	
 	after = {
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			disband_event_forces = crisis_ships
 			disband_event_forces = crisis_troops
 			clr_character_flag = dealing_with_crisis
@@ -3215,7 +3215,7 @@ narrative_event = { #Defender wins!
 	}
 	
 	after = {
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			disband_event_forces = crisis_ships
 			disband_event_forces = crisis_troops
 			clr_character_flag = dealing_with_crisis
