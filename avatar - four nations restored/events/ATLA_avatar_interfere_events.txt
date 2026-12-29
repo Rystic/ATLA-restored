@@ -3199,6 +3199,32 @@ narrative_event = { #Avatar wins!
 	}
 }
 
+character_event = { #Avatar wins - shatters the loser's realm. Fired a day after the war so that titles aren't destroyed while the CB is still resolving
+	id = NAE.709
+	hide_window = yes
+	
+	is_triggered_only = yes #Fired to the defender as part of the CB
+	
+	immediate = {
+		any_realm_title = { #Vassals first, as they leave the realm once the ruler's titles are gone
+			limit = {
+				higher_tier_than = DUKE
+				controls_religion = no
+				NOT = { holder_scope = { character = ROOT } }
+			}
+			destroy_landed_title = THIS
+		}
+		any_demesne_title = {
+			limit = {
+				higher_tier_than = DUKE
+				controls_religion = no
+			}
+			destroy_landed_title = THIS
+		}
+		death = { death_reason = death_berserker_rage killer = event_target:the_avatar }
+	}
+}
+
 narrative_event = { #Defender wins!
 	id = NAE.708
 	title = NAE.708.T
