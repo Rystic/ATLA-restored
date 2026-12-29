@@ -2053,6 +2053,30 @@ character_event = { #An imprisoned Avatar breaks out
 	}
 }
 
+character_event = { #Rulers who aren't hostile to the Avatar resent the jailer
+	id = NAE.116
+	hide_window = yes
+	
+	has_character_flag = is_avatar
+	prisoner = yes
+	
+	is_triggered_only = yes #Fired on_imprisoned_for_any_reason, FROM is the jailer
+	
+	immediate = {
+		any_playable_ruler = {
+			limit = {
+				NOT = { character = FROM }
+				NOT = { character = ROOT }
+				is_hostile_to_avatar_trigger = no
+			}
+			opinion = {
+				who = FROM
+				modifier = opinion_imprisoned_avatar
+			}
+		}
+	}
+}
+
 character_event = { #Avatar breakout event
 	id = NAE.111
 	desc = {
