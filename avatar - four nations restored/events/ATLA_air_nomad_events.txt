@@ -2330,6 +2330,11 @@ character_event = {
 	picture = GFX_evt_air_south
 	is_triggered_only = yes
 	immediate = {
+		# Votes needed for a majority: more than half of the Elders, so a lone Elder only needs their own vote
+		set_variable = {
+			which = global_cp_votes_needed
+			value = 1
+		}
 		any_society_member = {
 			limit = {
 				society_member_of = monastic_order_elder_council
@@ -2337,6 +2342,10 @@ character_event = {
 				NOT = {
 					character = ROOT
 				}
+			}
+			change_variable = {
+				which = global_cp_votes_needed
+				value = 0.5
 			}
 			character_event = {
 				id = NOMAD.610
@@ -2547,7 +2556,7 @@ character_event = {
 			hidden_tooltip = {
 				set_global_flag = cp_talked_protection
 				set_variable = {
-					which = global_cp_trade_vote
+					which = global_cp_protection_vote
 					value = 1
 				}
 				any_society_member = {
@@ -2714,7 +2723,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_aggression_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 		text = NOMADEVTDESC612A
@@ -2724,7 +2733,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_aggression_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -2857,7 +2866,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_aggression_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 	}
@@ -2899,7 +2908,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_aggression_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -3344,7 +3353,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_isolation_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 		text = NOMADEVTDESC619A
@@ -3354,7 +3363,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_isolation_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -3487,7 +3496,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_isolation_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 	}
@@ -3529,7 +3538,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_isolation_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -3672,7 +3681,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_pacifism_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 		text = NOMADEVTDESC621A
@@ -3682,7 +3691,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_pacifism_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -3734,7 +3743,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_pacifism_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 	}
@@ -3776,7 +3785,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_pacifism_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -3919,7 +3928,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_nihilism_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 		text = NOMADEVTDESC623A
@@ -3929,7 +3938,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_nihilism_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -3981,7 +3990,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_nihilism_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 	}
@@ -4023,7 +4032,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_nihilism_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -4101,7 +4110,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_trade_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 		text = NOMADEVTDESC625A
@@ -4111,7 +4120,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_trade_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -4137,14 +4146,14 @@ character_event = {
 						id = NOMAD.613
 						days = 3
 					}
-					any_province = {
-						limit = {
-							religion_group = air_religions
-						}
-						add_province_modifier = {
-							name = cp_boost_trade
-							duration = 2840
-						}
+				}
+				any_province = {
+					limit = {
+						religion_group = air_religions
+					}
+					add_province_modifier = {
+						name = cp_boost_trade
+						duration = 2840
 					}
 				}
 				any_playable_ruler = {
@@ -4166,7 +4175,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_trade_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 	}
@@ -4208,7 +4217,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_trade_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -4286,7 +4295,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_protection_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 		text = NOMADEVTDESC627A
@@ -4296,7 +4305,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_protection_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -4322,14 +4331,14 @@ character_event = {
 						id = NOMAD.613
 						days = 3
 					}
-					any_province = {
-						limit = {
-							religion_group = air_religions
-						}
-						add_province_modifier = {
-							name = cp_boost_protection
-							duration = 2840
-						}
+				}
+				any_province = {
+					limit = {
+						religion_group = air_religions
+					}
+					add_province_modifier = {
+						name = cp_boost_protection
+						duration = 2840
 					}
 				}
 				any_playable_ruler = {
@@ -4351,7 +4360,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_protection_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 	}
@@ -4393,7 +4402,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_protection_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -4407,7 +4416,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_aggression_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 		text = NOMADEVTDESC628A
@@ -4417,7 +4426,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_aggression_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -4433,7 +4442,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_aggression_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 	}
@@ -4446,7 +4455,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_aggression_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -4460,7 +4469,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_isolation_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 		text = NOMADEVTDESC629A
@@ -4470,7 +4479,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_isolation_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -4486,7 +4495,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_isolation_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 	}
@@ -4499,7 +4508,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_isolation_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -4513,7 +4522,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_pacifism_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 		text = NOMADEVTDESC630A
@@ -4523,7 +4532,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_pacifism_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -4539,7 +4548,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_pacifism_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 	}
@@ -4552,7 +4561,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_pacifism_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -4566,7 +4575,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_nihilism_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 		text = NOMADEVTDESC631A
@@ -4576,7 +4585,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_nihilism_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -4592,7 +4601,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_nihilism_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 	}
@@ -4605,7 +4614,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_nihilism_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -4619,7 +4628,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_trade_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 		text = NOMADEVTDESC632A
@@ -4629,7 +4638,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_trade_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -4645,7 +4654,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_trade_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 	}
@@ -4658,7 +4667,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_trade_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -4672,7 +4681,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_protection_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 		text = NOMADEVTDESC633A
@@ -4682,7 +4691,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_protection_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
@@ -4698,7 +4707,7 @@ character_event = {
 		trigger = {
 			check_variable = {
 				which = global_cp_protection_vote
-				value = 3
+				which = global_cp_votes_needed
 			}
 		}
 	}
@@ -4711,7 +4720,7 @@ character_event = {
 			NOT = {
 				check_variable = {
 					which = global_cp_protection_vote
-					value = 3
+					which = global_cp_votes_needed
 				}
 			}
 		}
