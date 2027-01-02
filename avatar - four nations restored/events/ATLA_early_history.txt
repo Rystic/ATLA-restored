@@ -821,9 +821,9 @@ character_event = { # Colonies Confrontation - Check if Avatar or Earth King sen
 	immediate = {
 		if = {
 			limit = {
-				persistent_event_target:the_avatar = { is_alive = yes }
+				event_target:the_avatar = { is_alive = yes }
 			}
-			persistent_event_target:the_avatar = { character_event = { id = ATLAE.1 } }
+			event_target:the_avatar = { character_event = { id = ATLAE.1 } }
 		}
 		else = {
 			ROOT = {
@@ -841,9 +841,8 @@ character_event = { # Earth King confronts Firelord
 
 	immediate = {
 		set_global_flag = HYW_1
-		any_playable_ruler = { ##TODO: this doesn't need to be sent to any ruler that isn't a player that it doesn't effect
-			narrative_event = { id = ATLAE.4019 days = 48 }
-		}
+		any_player = { narrative_event = { id = ATLAE.4019 days = 48 } }
+		c_fire_palace = { holder_scope = { character_event = { id = ATLAE.4028 days = 48 } } }
 	}
 
 	option = { # Earth Kingdom
@@ -881,6 +880,22 @@ character_event = { # Earth King advances Age
 	}
 }
 
+character_event = { # Start of the Age of Aggression - sent once, to the ruler of the Fire Palace
+	id = ATLAE.4028
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# offmap_spirit_world = {
+			# set_status = spirit_world_age_of_aggression
+		# }
+		any_province = {
+			remove_province_modifier = age_of_prosperity_malus
+			add_province_modifier = { name = age_of_aggression_malus duration = -1 }
+		}
+	}
+}
+
 narrative_event = { # End of an Age - Prosperity to Aggression
 	id = ATLAE.4019
 	picture = GFX_evt_fire_nation_colony
@@ -889,21 +904,6 @@ narrative_event = { # End of an Age - Prosperity to Aggression
 	border = GFX_event_narrative_frame_war
 	#major = yes
 	is_triggered_only = yes
-
-	immediate = {
-		if = {
-			limit = {
-				has_landed_title = c_fire_palace
-			}
-			# offmap_spirit_world = {
-				# set_status = spirit_world_age_of_aggression
-			# }
-			any_province = {
-				remove_province_modifier = age_of_prosperity_malus
-				add_province_modifier = { name = age_of_aggression_malus duration = -1 }
-			}
-		}
-	}
 
 	option = { # Fire Nation
 		name = EVTOPTTLAA.4019

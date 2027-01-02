@@ -231,7 +231,18 @@ province_event = { # Colony Grows
 			}
 			remove_province_modifier = colony_3
 			add_province_modifier = { name = prosperity_modifier_1 duration = -1 }
-			owner = { character_event = { id = ATLA.9006 } }
+			if = { #Owner shares the locals' culture group, so the colonists came from the liege
+				limit = {
+					owner = {
+						ROOT = { culture_group = PREV }
+						top_liege = {
+							ROOT = { NOT = { culture_group = PREV } }
+						}
+					}
+				}
+				owner = { top_liege = { character_event = { id = ATLA.9006 } } }
+			}
+			else = { owner = { character_event = { id = ATLA.9006 } } }
 			break = yes
 		}
 	}
@@ -482,6 +493,7 @@ character_event = { #When a title is taken
 		}
 		ROOT = {
 			NOT = { culture_group = FROMFROM }
+			NOT = { same_realm = FROMFROM } #Changing hands inside the realm doesn't end the colony
 		}
 	}
 	

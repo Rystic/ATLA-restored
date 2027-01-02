@@ -131,9 +131,8 @@ character_event = { # Avatar goes to confront the Firelord
 	
 	immediate = {
 		set_global_flag = HYW_1
-		any_playable_ruler = {
-			narrative_event = { id = ATLAE.4019 days = 28 }
-		}
+		any_player = { narrative_event = { id = ATLAE.4019 days = 28 } }
+		c_fire_palace = { holder_scope = { character_event = { id = ATLAE.4028 days = 28 } } }
 	}
 
 	option = {
@@ -804,12 +803,12 @@ character_event = { # Ta Min
 
 	trigger = {
 		NOT = { year = 795 }
-		persistent_event_target:the_avatar = { has_character_flag = is_roku }
+		event_target:the_avatar = { has_character_flag = is_roku }
 	}
 
 	immediate = {
 		remove_trait = celibate
-		add_spouse = persistent_event_target:the_avatar
+		add_spouse = event_target:the_avatar
 	}
 }
 
@@ -1166,7 +1165,10 @@ character_event = { # Early Strike
 		trait = firelord
 		NOT = { has_character_flag = refused_strike }
 		has_global_flag = avatar_air
-		has_global_flag = avatar_interregnum
+		OR = {
+			has_global_flag = avatar_interregnum
+			event_target:the_avatar = { trait = unrevealedavatar } #Interregnum ends when the next Avatar is born
+		}
 		has_game_rule = {
 			name = campaign_events
 			value = on
@@ -4074,8 +4076,10 @@ character_event = { # SHDS - Cleanup Dragon's Host
 		if = {
 			limit = {
 				has_landed_title = k_dragon_host
+				NOT = { has_character_flag = dragon_host_cleanup_retried }
 			}
-			character_event = { id = ATLAE.108 }
+			set_character_flag = dragon_host_cleanup_retried #Only retry once. Refiring instantly until the title was gone could loop forever
+			character_event = { id = ATLAE.108 days = 1 }
 		}
 	}
 }

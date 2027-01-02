@@ -90,7 +90,7 @@ character_event = { #Avatar team maintainence + tombola - get stronger, get inju
 				
 				modifier = { #Less likely if the Avatar is landed to prevent stat stacking for their own courtiers
 					factor = 0.8
-					persistent_event_target:the_avatar = { is_ruler = yes }
+					event_target:the_avatar = { is_ruler = yes }
 				}
 				
 				if = {
@@ -148,14 +148,14 @@ character_event = { #Avatar team maintainence + tombola - get stronger, get inju
 				prestige = 50
 				modifier = {
 					factor = 2
-					persistent_event_target:the_avatar = { is_ruler = yes }
+					event_target:the_avatar = { is_ruler = yes }
 				}
 			}
 			10 = { #Gain some piety - chances doubled to be a 'pass' if the Avatar is landed
 				piety = 50
 				modifier = {
 					factor = 2
-					persistent_event_target:the_avatar = { is_ruler = yes }
+					event_target:the_avatar = { is_ruler = yes }
 				}
 			}
 			10 = { #Gain a random low-level artifact
@@ -251,7 +251,7 @@ character_event = { #Avatar team maintainence + tombola - get stronger, get inju
 				
 				modifier = {
 					factor = 1000
-					persistent_event_target:the_avatar = {
+					event_target:the_avatar = {
 						is_ruler = no
 						is_friend = ROOT
 					}
@@ -360,7 +360,7 @@ character_event = { #Relative asks to go work with the landed avatar
 	trigger = {
 		is_hostile_to_avatar_trigger = no
 		NOT = { trait = avatar }
-		persistent_event_target:the_avatar = { is_ruler = yes } #Avatar can gather candidates as they go if unlanded
+		event_target:the_avatar = { is_ruler = yes } #Avatar can gather candidates as they go if unlanded
 		team_avatar = { count < 6 }
 		any_close_relative = {
 			is_inaccessible_or_incapable_trigger = no
@@ -376,11 +376,11 @@ character_event = { #Relative asks to go work with the landed avatar
 			is_hostile_to_avatar_trigger = no
 			is_married = no
 			opinion = {
-				who = persistent_event_target:the_avatar
+				who = event_target:the_avatar
 				value = -10
 			}
 			reverse_opinion = {
-				who = persistent_event_target:the_avatar
+				who = event_target:the_avatar
 				value = -10
 			}
 		}
@@ -425,7 +425,7 @@ character_event = { #Relative asks to go work with the landed avatar
 				modifier = let_me_leave
 			}
 		}
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			set_character_flag = avatar_considering_candidate
 			character_event = { id = NAE.305 }
 		}
@@ -454,7 +454,6 @@ character_event = { #Avatar follow-up for previous event
 	
 	option = { #I'm happy to have them!
 		name = NAE.305.OPTA
-		FROM = { letter_event = { id = NAE.305 } }
 		event_target:avatar_candidate = {
 			opinion = {
 				who = ROOT
@@ -906,7 +905,7 @@ character_event = { #Homecoming: Died
 	id = NAE.316
 	desc = NAE.316.D
 	picture = GFX_evt_yue_talks_about_moon
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_intrigue
 	
 	is_triggered_only = yes
@@ -1070,7 +1069,6 @@ character_event = { #Homecoming: New Spouse
 				create_character = {
 					random_traits = yes
 					dynasty = NONE
-					race = random #Changes their graphical culture to random
 					female = 50
 					age = 17
 					trait = fair
@@ -1081,7 +1079,6 @@ character_event = { #Homecoming: New Spouse
 				create_character = {
 					random_traits = yes
 					dynasty = NONE
-					race = random #Changes their graphical culture to random
 					female = yes
 					age = 21
 					trait = fair
@@ -1093,7 +1090,6 @@ character_event = { #Homecoming: New Spouse
 					random_traits = yes
 					dynasty = NONE
 					female = no
-					race = random #Changes their graphical culture to random
 					age = 21
 					trait = fair
 				}
@@ -1262,7 +1258,7 @@ character_event = { #Avatar's child misses their parent
 	id = NAE.332
 	desc = NAE.332.D
 	picture = GFX_evt_child_reading
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_diplomacy
 	
 	only_playable = yes
@@ -1323,7 +1319,7 @@ character_event = { #Avatar's child misses their parent
 	}
 	option = { #Screw them! I hate them!
 		name = NAE.332.OPTC
-		persistent_event_target:the_avatar = { add_rival = ROOT }
+		event_target:the_avatar = { add_rival = ROOT }
 		
 		random_list = {
 			10 = {
@@ -1359,7 +1355,7 @@ character_event = { #Avatar's parents miss their child
 	id = NAE.333
 	desc = NAE.333.D
 	picture = GFX_evt_family
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_normal_frame_diplomacy
 	
 	only_playable = yes
@@ -1403,7 +1399,7 @@ long_character_event = { #Avatar visits their parents
 	id = NAE.334
 	desc = NAE.334.D
 	picture = GFX_evt_guardian
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border = GFX_event_long_frame_diplomacy
 	
 	is_triggered_only = yes
@@ -1411,35 +1407,35 @@ long_character_event = { #Avatar visits their parents
 	option = { #I will never, ever stop being proud of you
 		name = NAE.334.OPTA
 		add_trait = proud
-		persistent_event_target:the_avatar = { add_trait = brave }
+		event_target:the_avatar = { add_trait = brave }
 	}
 	option = { #I will always be here for you
 		name = NAE.334.OPTB
 		add_trait = charitable
-		persistent_event_target:the_avatar = { add_trait = trusting }
+		event_target:the_avatar = { add_trait = trusting }
 	}
 	option = { #You'll always be my kid, not the avatar
 		name = NAE.334.OPTC
 		add_trait = temperate
-		persistent_event_target:the_avatar = { add_trait = temperate }
+		event_target:the_avatar = { add_trait = temperate }
 	}
 	option = { #Hold them. Try not to cry.
 		name = NAE.334.OPTD
 		remove_trait = stressed
-		persistent_event_target:the_avatar = { remove_trait = stressed }
+		event_target:the_avatar = { remove_trait = stressed }
 	}
 	
 	after = {
 		opinion = {
-			who = persistent_event_target:the_avatar
+			who = event_target:the_avatar
 			modifier = opinion_family_love
 		}
 		reverse_opinion = {
-			who = persistent_event_target:the_avatar
+			who = event_target:the_avatar
 			modifier = opinion_family_love
 		}
 		add_trait = kind
-		persistent_event_target:the_avatar = { add_trait = kind }
+		event_target:the_avatar = { add_trait = kind }
 	}
 }
 
@@ -1447,7 +1443,7 @@ character_event = { #Avatar visits their lover
 	id = NAE.335
 	desc = NAE.335.D
 	picture = GFX_evt_lovers
-	portrait = persistent_event_target:the_avatar
+	portrait = event_target:the_avatar
 	border =  GFX_event_normal_frame_intrigue
 	
 	only_playable = yes
@@ -1474,7 +1470,7 @@ character_event = { #Avatar visits their lover
 		}
 		modifier = {
 			factor = 1.5
-			persistent_event_target:the_avatar = { is_attractive_trigger = yes }
+			event_target:the_avatar = { is_attractive_trigger = yes }
 		}
 		modifier = {
 			factor = 1.5
@@ -1482,7 +1478,7 @@ character_event = { #Avatar visits their lover
 		}
 		modifier = {
 			factor = 1.5
-			persistent_event_target:the_avatar = { trait = lustful }
+			event_target:the_avatar = { trait = lustful }
 		}
 		modifier = {
 			factor = 1.5
@@ -1498,27 +1494,27 @@ character_event = { #Avatar visits their lover
 		if = {
 			limit = {
 				NOR = {
-					persistent_event_target:the_avatar = { trait = celibate }
+					event_target:the_avatar = { trait = celibate }
 					trait = celibate
 				}
 			}
-			persistent_event_target:the_avatar = { unprotected_sex_effect_event_target = yes }
+			event_target:the_avatar = { unprotected_sex_effect_event_target = yes }
 		}
 		opinion = {
 			modifier = opinion_rekindle_love
-			who = persistent_event_target:the_avatar
+			who = event_target:the_avatar
 			years = 3
 		}
 		reverse_opinion = {
 			modifier = opinion_rekindle_love
-			who = persistent_event_target:the_avatar
+			who = event_target:the_avatar
 			years = 3
 		}
 		add_character_modifier = {
 			modifier = comfort_of_lover
 			years = 3
 		}
-		persistent_event_target:the_avatar = {
+		event_target:the_avatar = {
 			add_character_modifier = {
 				modifier = comfort_of_lover
 				years = 3
